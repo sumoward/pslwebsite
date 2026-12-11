@@ -21,8 +21,11 @@ ANALYTICS = re.compile(
     rb'var (?:gaJsHost|pageTracker) = .*?</script>',
     re.DOTALL,
 )
+TOP_FIVE_LINK = re.compile(
+    rb'href="(?:tm|complexstockhandlingrules\.htm)"'
+    rb'(?= onMouseOver="MM_swapImage\(\'Image2\',\'\',\'images/images/side-menu-challenges1_02\.gif)'
+)
 LINK_FIXES = {
-    b'href="tm"': b'href="complexstockhandlingrules.htm"',
     b'href="solutions_warehouse.htm"': b'href="warehousemanagement.htm"',
     b'"Interfacing&nbsp;Tools","location=\'databases.htm\'"':
         b'"Interfacing&nbsp;Tools","location=\'interfacingtools.htm\'"',
@@ -40,6 +43,7 @@ def build(output):
         target = output / source.name
         if source.suffix.lower() == ".htm":
             page = ANALYTICS.sub(b"", source.read_bytes())
+            page = TOP_FIVE_LINK.sub(b'href="yourchallenges.htm#top-five"', page)
             for old, new in LINK_FIXES.items():
                 page = page.replace(old, new)
             target.write_bytes(page)

@@ -82,3 +82,14 @@ class BuildTests(unittest.TestCase):
     def test_interfacing_menu_uses_the_interfacing_page(self):
         page = (self.output / "technologies.htm").read_bytes()
         self.assertIn(b'"Interfacing&nbsp;Tools","location=\'interfacingtools.htm\'"', page)
+
+    def test_top_five_sidebar_links_to_the_overview_section(self):
+        overview = Page((self.output / "yourchallenges.htm").read_text(encoding="latin-1"))
+        self.assertIn("top-five", overview.targets)
+        for name in ("accuracylevels.htm", "yourchallenges.htm"):
+            with self.subTest(page=name):
+                source = (self.output / name).read_bytes()
+                self.assertRegex(
+                    source,
+                    rb'href="yourchallenges\.htm#top-five"[^>]+side-menu-challenges1_02\.gif',
+                )
