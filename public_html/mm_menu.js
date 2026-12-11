@@ -78,7 +78,7 @@ function writeMenus(container) {
 	window.mmIsOpera = agt.indexOf("opera") != -1;
 	if (!container && document.layers) {
 		window.delayWriteMenus = this.writeMenus;
-		var timer = setTimeout('delayWriteMenus()', 500);
+		var timer = setTimeout(delayWriteMenus, 500);
 		container = new Layer(100);
 		clearTimeout(timer);
 	} else if (document.all || document.hasChildNodes || window.mmIsOpera) {
@@ -417,7 +417,7 @@ function writeMenus(container) {
 		window.onresize = NS4resize;
 		window.NS4sIW = window.innerWidth;
 		window.NS4sIH = window.innerHeight;
-		setTimeout("NS4resize()",500);
+		setTimeout(NS4resize,500);
 	}
 	document.onmouseup = mouseupMenu;
 	window.mmWroteMenu = true;
@@ -482,7 +482,8 @@ function onMenuItemAction(e, l) {
 	l = window.ActiveMenuItem;
 	if (!l) return;
 	hideActiveMenus();
-	if (l.mmaction) eval("" + l.mmaction);
+	var destination = /^location='([a-z0-9_-]+\.htm)'$/i.exec(l.mmaction);
+	if (destination) window.location.href = destination[1];
 	window.ActiveMenuItem = 0;
 }
 
@@ -496,7 +497,7 @@ function MM_startTimeout() {
 	if( window.ActiveMenu ) {
 		mmStart = new Date();
 		mmDHFlag = true;
-		mmHideMenuTimer = setTimeout("mmDoHide()", window.ActiveMenu.Menu.hideTimeout);
+		mmHideMenuTimer = setTimeout(mmDoHide, window.ActiveMenu.Menu.hideTimeout);
 	}
 }
 
@@ -505,7 +506,7 @@ function mmDoHide() {
 	var elapsed = new Date() - mmStart;
 	var timeout = window.ActiveMenu.Menu.hideTimeout;
 	if (elapsed < timeout) {
-		mmHideMenuTimer = setTimeout("mmDoHide()", timeout+100-elapsed);
+		mmHideMenuTimer = setTimeout(mmDoHide, timeout+100-elapsed);
 		return;
 	}
 	mmDHFlag = false;
@@ -614,7 +615,9 @@ function hideMenu(mouseup, e) {
 		if (a.hilite) a.hilite.visibility = "hidden";
 		if (mouseup && a.mmaction && a.clicked && window.ActiveMenu) {
  			if (a.eX <= e.pageX+15 && a.eX >= e.pageX-15 && a.eY <= e.pageY+10 && a.eY >= e.pageY-10) {
-				setTimeout('window.ActiveMenu.Menu.onMenuItemAction();', 500);
+				setTimeout(function () {
+					window.ActiveMenu.Menu.onMenuItemAction();
+				}, 500);
 			}
 		}
 		a.clicked = false;
@@ -762,4 +765,3 @@ function moveYbySlicePos (y, img) {
 	} else if (img.y >= 0) y += img.y;
 	return y;
 }
-
