@@ -35,3 +35,14 @@ The archive preserves `/index.htm`, `/downloads.htm` and `/downloadzone.htm` alo
 | `tests/` | Publication checks for entry points, local links and excluded files |
 
 The build keeps legacy detail pages and their existing URLs, but removes their retired analytics loader and fixes several broken navigation targets. Those pages still use their original fixed-width layout and menu styling.
+
+## Documentation
+
+- Wiki seed (to be published to the GitHub wiki): [wiki/Home.md](wiki/Home.md); once published: https://github.com/sumoward/pslwebsite/wiki
+- Contributing: [CONTRIBUTING.md](CONTRIBUTING.md)
+- Security: [SECURITY.md](SECURITY.md)
+- Code of conduct: [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
+
+## Licence
+
+No open-source licence is granted for this historical archive; the original site content remains the property of its respective owners. See the deployment notes above before publishing any of it.
